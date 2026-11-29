@@ -1,2 +1,2 @@
-# Auto-generated release trigger. Build 1.12.7 with IVR DTMF and default dialer role fixes.
-1.12.7
+# Auto-generated release trigger. Build 1.12.8 with incoming-call screen wake fix.
+1.12.8

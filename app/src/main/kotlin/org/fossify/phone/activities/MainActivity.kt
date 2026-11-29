@@ -54,6 +54,8 @@ import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
 
+private const val CONTACTS_REFRESH_DELAY_MS = 500L
+
 class MainActivity : SimpleActivity() {
     override var isSearchBarEnabled = true
     
@@ -82,7 +84,7 @@ class MainActivity : SimpleActivity() {
         override fun onChange(selfChange: Boolean, uri: Uri?) {
             contactsNeedRefresh = true
             contactsRefreshHandler.removeCallbacks(contactsRefreshRunnable)
-            contactsRefreshHandler.postDelayed(contactsRefreshRunnable, 500L)
+            contactsRefreshHandler.postDelayed(contactsRefreshRunnable, CONTACTS_REFRESH_DELAY_MS)
         }
     }
 

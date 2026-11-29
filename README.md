@@ -11,7 +11,7 @@
 Fossify Phone برنامه‌ای رایگان و متن‌باز برای تماس و مدیریت تاریخچهٔ تماس‌هاست. این برنامه بدون تبلیغات و درخواست مجوزهای غیرضروری طراحی شده و ابزارهای کاربردی و تنظیمات گوناگونی برای استفادهٔ روزمره دارد.
 
 <p align="right">
-  <a href="https://github.com/afshin-ir/Phone/releases/download/1.12.0/phone-23-foss-release.apk">📥 دانلود مستقیم نسخهٔ پایدار ۱٫۱۲٫۰</a>
+  <a href="https://github.com/afshin-ir/Phone/releases/download/1.12.8/Phone-1.12.8-FOSS-release.apk">📥 دانلود مستقیم نسخهٔ پایدار ۱٫۱۲٫۸</a>
   &nbsp;·&nbsp;
   <a href="https://github.com/afshin-ir/Phone/releases">همهٔ نسخه‌ها</a>
 </p>
@@ -41,7 +41,7 @@ Fossify Phone برنامه‌ای رایگان و متن‌باز برای تم�
 
 ## 🔗 پیوندها
 
-- 📦 [دریافت نسخهٔ پایدار](https://github.com/afshin-ir/Phone/releases/download/1.12.0/phone-23-foss-release.apk)
+- 📦 [دریافت نسخهٔ پایدار](https://github.com/afshin-ir/Phone/releases/download/1.12.8/Phone-1.12.8-FOSS-release.apk)
 - 🧾 [مشاهدهٔ همهٔ نسخه‌ها](https://github.com/afshin-ir/Phone/releases)
 - 💻 [مخزن کد این نسخه در گیت‌هاب](https://github.com/afshin-ir/Phone)
 - 🌐 [وبگاه Fossify](https://www.fossify.org)

@@ -490,7 +490,7 @@ class CallActivity : SimpleActivity() {
             toggleButtonColor(binding.callToggleSpeaker, enabled = route != AudioRoute.EARPIECE && route != AudioRoute.WIRED_HEADSET)
             createOrUpdateAudioRouteChooser(supportedAudioRoutes, create = false)
 
-            if (isSpeakerOn) {
+            if (isSpeakerOn || CallManager.getState() == Call.STATE_RINGING) {
                 disableProximitySensor()
             } else {
                 enableProximitySensor()
@@ -737,10 +737,13 @@ class CallActivity : SimpleActivity() {
     }
 
     private fun callRinging() {
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        disableProximitySensor()
         binding.incomingCallHolder.beVisible()
     }
 
     private fun callStarted() {
+        window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         enableProximitySensor()
         binding.incomingCallHolder.beGone()
         binding.ongoingCallHolder.beVisible()

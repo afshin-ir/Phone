@@ -67,6 +67,9 @@ import org.fossify.phone.models.RecentCall
 import org.joda.time.DateTime
 import java.util.Locale
 
+private const val SECONDS_PER_HOUR = 3600
+private const val SECONDS_PER_MINUTE = 60
+
 class RecentCallsAdapter(
     activity: SimpleActivity,
     recyclerView: MyRecyclerView,
@@ -543,20 +546,26 @@ class RecentCallsAdapter(
                         var remainingSeconds = call.duration
                         val durationParts = mutableListOf<String>()
 
-                        val hours = remainingSeconds / 3600
+                        val hours = remainingSeconds / SECONDS_PER_HOUR
                         if (hours > 0) {
-                            durationParts.add(context.getString(R.string.call_duration_hours, numberFormat.format(hours)))
-                            remainingSeconds %= 3600
+                            durationParts.add(
+                                context.getString(R.string.call_duration_hours, numberFormat.format(hours))
+                            )
+                            remainingSeconds %= SECONDS_PER_HOUR
                         }
 
-                        val minutes = remainingSeconds / 60
+                        val minutes = remainingSeconds / SECONDS_PER_MINUTE
                         if (minutes > 0) {
-                            durationParts.add(context.getString(R.string.call_duration_minutes, numberFormat.format(minutes)))
-                            remainingSeconds %= 60
+                            durationParts.add(
+                                context.getString(R.string.call_duration_minutes, numberFormat.format(minutes))
+                            )
+                            remainingSeconds %= SECONDS_PER_MINUTE
                         }
 
                         if (remainingSeconds > 0 || durationParts.isEmpty()) {
-                            durationParts.add(context.getString(R.string.call_duration_seconds, numberFormat.format(remainingSeconds)))
+                            durationParts.add(
+                                context.getString(R.string.call_duration_seconds, numberFormat.format(remainingSeconds))
+                            )
                         }
 
                         durationParts.joinToString(" و ")
