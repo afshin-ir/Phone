@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.12.8] - 2026-11-29
+
+### Fixed
+- Keep the display awake while an incoming call is ringing, and prevent proximity-based blanking until the call is answered.
+
 ## [1.12.7] - 2026-11-28
 
 ### Fixed
