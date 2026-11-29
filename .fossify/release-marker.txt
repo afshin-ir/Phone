@@ -1,2 +1,2 @@
-# Auto-generated release trigger. Build 1.12.8 with incoming-call screen wake fix.
-1.12.8
+# Auto-generated release trigger. Build 1.12.9 with missed call badge notification support.
+1.12.9

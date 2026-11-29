@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.12.9] - 2026-11-29
+
+### Fixed
+- Show a notification with an app icon badge for unread missed calls, and clear it when call history is opened.
+
 ## [1.12.8] - 2026-11-29
 
 ### Fixed

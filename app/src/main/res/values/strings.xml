@@ -67,6 +67,8 @@
     <string name="call_is_being_connected">Your call is being connected…</string>
     <string name="call_notification_channel">Call status</string>
     <string name="call_notification_channel_high_priority">Call status (high priority)</string>
+    <string name="missed_call_notification_channel">Missed calls</string>
+    <string name="missed_call_notification_title">Missed call</string>
 
     <!-- Speed dial -->
     <string name="speed_dial">Speed dial</string>

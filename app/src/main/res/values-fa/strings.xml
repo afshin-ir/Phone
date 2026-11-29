@@ -73,6 +73,8 @@
     <string name="call_is_being_connected">تماس در حال برقراری است…</string>
     <string name="call_notification_channel">وضعیت تماس</string>
     <string name="call_notification_channel_high_priority">وضعیت تماس (اولویت بالا)</string>
+    <string name="missed_call_notification_channel">تماس‌های ازدست‌رفته</string>
+    <string name="missed_call_notification_title">تماس ازدست‌رفته</string>
     <string name="calling_accounts">حساب‌های تماس</string>
     <string name="faq_2_title">چرا تماس‌های اضطراری درست برقرار نمی‌شوند؟</string>
     <string name="faq_2_text">به‌دلیل محدودیت‌های سامانه، تماس اضطراری فقط با شماره‌گیر یا برنامهٔ تلفن پیش‌فرض دستگاه برقرار می‌شود. برای اطمینان از کارکرد تماس‌های اضطراری، برنامهٔ سیستمی را نصب و فعال نگه دارید.</string>
