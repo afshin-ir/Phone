@@ -1,6 +1,7 @@
 package org.fossify.phone.services
 
 import android.telecom.Call
+import android.telecom.DisconnectCause
 import android.telecom.CallAudioState
 import android.telecom.InCallService
 import org.fossify.commons.extensions.canUseFullScreenIntent
@@ -13,12 +14,14 @@ import org.fossify.phone.extensions.keyguardManager
 import org.fossify.phone.extensions.powerManager
 import org.fossify.phone.helpers.CallManager
 import org.fossify.phone.helpers.CallNotificationManager
+import org.fossify.phone.helpers.MissedCallNotificationManager
 import org.fossify.phone.helpers.NoCall
 import org.fossify.phone.models.Events
 import org.greenrobot.eventbus.EventBus
 
 class CallService : InCallService() {
     private val callNotificationManager by lazy { CallNotificationManager(this) }
+    private val missedCallNotificationManager by lazy { MissedCallNotificationManager(this) }
 
     private val callListener = object : Call.Callback() {
         override fun onStateChanged(call: Call, state: Int) {
@@ -69,6 +72,8 @@ class CallService : InCallService() {
         super.onCallRemoved(call)
         call.unregisterCallback(callListener)
         val wasPrimaryCall = call == CallManager.getPrimaryCall()
+        val wasMissedCall = !call.isOutgoing() &&
+            call.details.disconnectCause.code == DisconnectCause.MISSED
         CallManager.onCallRemoved(call)
         if (CallManager.getPhoneState() == NoCall) {
             CallManager.inCallService = null
@@ -78,6 +83,10 @@ class CallService : InCallService() {
             if (wasPrimaryCall) {
                 startActivity(CallActivity.getStartIntent(this))
             }
+        }
+
+        if (wasMissedCall) {
+            missedCallNotificationManager.showMissedCallNotification(call)
         }
 
         EventBus.getDefault().post(Events.RefreshCallLog)
