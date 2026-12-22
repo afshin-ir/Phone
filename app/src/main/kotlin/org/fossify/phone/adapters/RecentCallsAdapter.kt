@@ -644,7 +644,18 @@ class RecentCallsAdapter(
                     itemRecentsSimId.text = call.simID.toString()
                 }
 
-                SimpleContactsHelper(root.context).loadContactImage(call.photoUri, itemRecentsImage, call.name)
+                if (matchingContact == null) {
+                    Glide.with(activity).clear(itemRecentsImage)
+                    itemRecentsImage.setImageDrawable(
+                        resources.getColoredDrawableWithColor(R.drawable.ic_person_vector, secondaryTextColor)
+                    )
+                } else {
+                    SimpleContactsHelper(root.context).loadContactImage(
+                        matchingContact.photoUri,
+                        itemRecentsImage,
+                        matchingContact.getNameToDisplay()
+                    )
+                }
 
                 itemRecentsImage.apply {
                     if (profileIconClick != null) {
