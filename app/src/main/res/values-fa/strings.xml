@@ -17,6 +17,7 @@
     <string name="asterisk">ستاره</string>
     <string name="hashtag">علامت مربع</string>
     <string name="call_number">تماس با شماره</string>
+    <string name="confirm_calling_person">تأیید تماس با %s</string>
     <string name="dialpad_beeps">پخش صدای دکمه‌ها هنگام لمس صفحه‌کلید شماره‌گیر</string>
     <string name="dialpad_vibrations">لرزش هنگام لمس دکمه‌های صفحه‌کلید شماره‌گیر</string>
     <string name="dialer">تلفن</string>
