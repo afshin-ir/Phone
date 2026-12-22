@@ -223,16 +223,14 @@ class RecentCallsAdapter(
         val phoneNumber = getSelectedPhoneNumber() ?: return
         val name = getSelectedName() ?: return
 
-        val displayName = if (name == phoneNumber) name.toPersianDigitsIfNeeded() else name
-        activity.callContactWithSimWithConfirmationCheck(phoneNumber, displayName, useSimOne)
+        activity.callContactWithSimWithConfirmationCheck(phoneNumber, name, useSimOne)
     }
 
     private fun callContact() {
         val phoneNumber = getSelectedPhoneNumber() ?: return
         val name = getSelectedName() ?: return
 
-        val displayName = if (name == phoneNumber) name.toPersianDigitsIfNeeded() else name
-        (activity as SimpleActivity).startCallWithConfirmationCheck(phoneNumber, displayName)
+        (activity as SimpleActivity).startCallWithConfirmationCheck(phoneNumber, name)
     }
 
     private fun removeDefaultSIM() {
@@ -284,7 +282,9 @@ class RecentCallsAdapter(
     private fun showCallDetails() {
         val recentCall = getSelectedItems().firstOrNull() ?: return
         val recentCalls = recentCall.groupedCalls ?: listOf(recentCall)
-        ShowGroupedCallsDialog(activity, recentCalls)
+        ShowGroupedCallsDialog(activity, recentCalls) {
+            refreshItemsListener?.refreshItems(invalidate = true)
+        }
     }
 
     private fun copyNumber() {
@@ -516,8 +516,9 @@ class RecentCallsAdapter(
                 }
 
                 if (call.groupedCalls != null) {
-                    val groupedCallsCount = if (Locale.getDefault().language == "fa") {
-                        NumberFormat.getIntegerInstance(Locale.getDefault()).format(call.groupedCalls.size)
+                    val appLocale = activity.resources.configuration.locales[0]
+                    val groupedCallsCount = if (appLocale.language == "fa") {
+                        NumberFormat.getIntegerInstance(appLocale).format(call.groupedCalls.size)
                     } else {
                         call.groupedCalls.size.toString()
                     }
@@ -643,7 +644,18 @@ class RecentCallsAdapter(
                     itemRecentsSimId.text = call.simID.toString()
                 }
 
-                SimpleContactsHelper(root.context).loadContactImage(call.photoUri, itemRecentsImage, call.name)
+                if (matchingContact == null) {
+                    Glide.with(activity).clear(itemRecentsImage)
+                    itemRecentsImage.setImageDrawable(
+                        resources.getColoredDrawableWithColor(R.drawable.ic_person_vector, secondaryTextColor)
+                    )
+                } else {
+                    SimpleContactsHelper(root.context).loadContactImage(
+                        matchingContact.photoUri,
+                        itemRecentsImage,
+                        matchingContact.getNameToDisplay()
+                    )
+                }
 
                 itemRecentsImage.apply {
                     if (profileIconClick != null) {

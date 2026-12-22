@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Show a neutral person icon for callers who are not saved in contacts instead of using the first digit of their phone number as an avatar.
+- Use the app's selected language when converting phone numbers in call-confirmation dialogs, while preserving the original number for dialing.
+- Refresh and regroup call history immediately after deleting an individual call from grouped call details.
+
 ## [1.14.0] - 2026-12-22
 
 ### Added

@@ -10,7 +10,11 @@ import org.fossify.phone.adapters.RecentCallsAdapter
 import org.fossify.phone.databinding.DialogShowGroupedCallsBinding
 import org.fossify.phone.models.RecentCall
 
-class ShowGroupedCallsDialog(val activity: BaseSimpleActivity, recentCalls: List<RecentCall>) {
+class ShowGroupedCallsDialog(
+    val activity: BaseSimpleActivity,
+    recentCalls: List<RecentCall>,
+    onCallDeleted: () -> Unit = {}
+) {
     private var dialog: AlertDialog? = null
     private val binding by activity.viewBinding(DialogShowGroupedCallsBinding::inflate)
 
@@ -24,6 +28,7 @@ class ShowGroupedCallsDialog(val activity: BaseSimpleActivity, recentCalls: List
                 showOverflowMenu = false,
                 itemDelete = { deletedCalls ->
                     remainingCallCount -= deletedCalls.size
+                    onCallDeleted()
                     if (remainingCallCount <= 0) {
                         dialog?.dismiss()
                     }
