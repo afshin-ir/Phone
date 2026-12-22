@@ -6,6 +6,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Improved
+- Display phone numbers with Persian digits and an explicit left-to-right direction on the in-call screen and in call history when the app language is Persian. The underlying numbers remain unchanged for dialing, matching, copying, blocking, and storage.
+
 ## [1.12.9] - 2026-11-29
 
 ### Fixed
