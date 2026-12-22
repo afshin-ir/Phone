@@ -578,12 +578,24 @@ class CallActivity : SimpleActivity() {
 
         binding.apply {
             val (name, _, number, numberLabel) = callContact!!
-            callerNameLabel.text = name.ifEmpty { getString(R.string.unknown_caller) }
+            val callerIsPhoneNumber = name.isNotEmpty() && name == number
+            callerNameLabel.textDirection = if (callerIsPhoneNumber) {
+                View.TEXT_DIRECTION_LTR
+            } else {
+                View.TEXT_DIRECTION_FIRST_STRONG_LTR
+            }
+            callerNameLabel.text = if (callerIsPhoneNumber) {
+                name.toPersianDigitsIfNeeded()
+            } else {
+                name.ifEmpty { getString(R.string.unknown_caller) }
+            }
             if (number.isNotEmpty() && number != name) {
-                callerNumber.text = number
+                callerNumber.textDirection = View.TEXT_DIRECTION_LTR
+                val displayNumber = number.toPersianDigitsIfNeeded()
+                callerNumber.text = displayNumber
 
                 if (numberLabel.isNotEmpty()) {
-                    callerNumber.text = "$number - $numberLabel"
+                    callerNumber.text = "$displayNumber - ${numberLabel.toPersianDigitsIfNeeded()}"
                 }
             } else {
                 callerNumber.beGone()
@@ -611,7 +623,7 @@ class CallActivity : SimpleActivity() {
 
     private fun getContactNameOrNumber(contact: CallContact): String {
         return contact.name.ifEmpty {
-            contact.number.ifEmpty {
+            contact.number.toPersianDigitsIfNeeded().ifEmpty {
                 getString(R.string.unknown_caller)
             }
         }
@@ -700,7 +712,14 @@ class CallActivity : SimpleActivity() {
         if (hasCallOnHold) {
             getCallContact(applicationContext, call) { contact ->
                 runOnUiThread {
-                    binding.onHoldCallerName.text = getContactNameOrNumber(contact)
+                    binding.onHoldCallerName.apply {
+                        textDirection = if (contact.name.isEmpty() || contact.name == contact.number) {
+                            View.TEXT_DIRECTION_LTR
+                        } else {
+                            View.TEXT_DIRECTION_FIRST_STRONG_LTR
+                        }
+                        text = getContactNameOrNumber(contact)
+                    }
                 }
             }
         }
