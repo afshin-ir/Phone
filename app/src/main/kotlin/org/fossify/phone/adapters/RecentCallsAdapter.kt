@@ -474,7 +474,7 @@ class RecentCallsAdapter(
                 val isPhoneNumberLabel = name == call.phoneNumber
                 val displayName = if (isPhoneNumberLabel) name.toPersianDigitsIfNeeded() else name
                 var nameToShow = if (isPhoneNumberLabel && formatPhoneNumbers) {
-                    SpannableString(displayName.formatPhoneNumber())
+                    SpannableString(name.formatPhoneNumber().toPersianDigitsIfNeeded())
                 } else {
                     SpannableString(displayName)
                 }
