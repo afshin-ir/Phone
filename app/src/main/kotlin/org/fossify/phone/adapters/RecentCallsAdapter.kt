@@ -60,6 +60,7 @@ import org.fossify.phone.extensions.formatJalaliDateOrTime
 import org.fossify.phone.extensions.startAddContactIntent
 import org.fossify.phone.extensions.startCallWithConfirmationCheck
 import org.fossify.phone.extensions.startContactDetailsIntent
+import org.fossify.phone.extensions.toPersianDigitsIfNeeded
 import org.fossify.phone.helpers.RecentsHelper
 import org.fossify.phone.interfaces.RefreshItemsListener
 import org.fossify.phone.models.CallLogItem
@@ -470,10 +471,12 @@ class RecentCallsAdapter(
                 val matchingContact = findContactByCall(call)
                 val name = matchingContact?.getNameToDisplay() ?: call.name
                 val formatPhoneNumbers = activity.config.formatPhoneNumbers
-                var nameToShow = if (name == call.phoneNumber && formatPhoneNumbers) {
-                    SpannableString(name.formatPhoneNumber())
+                val isPhoneNumberLabel = name == call.phoneNumber
+                val displayName = if (isPhoneNumberLabel) name.toPersianDigitsIfNeeded() else name
+                var nameToShow = if (isPhoneNumberLabel && formatPhoneNumbers) {
+                    SpannableString(displayName.formatPhoneNumber())
                 } else {
-                    SpannableString(name)
+                    SpannableString(displayName)
                 }
                 val shouldShowDuration = call.type != Calls.MISSED_TYPE && call.type != Calls.REJECTED_TYPE && call.duration > 0
 
@@ -485,12 +488,13 @@ class RecentCallsAdapter(
                     val numPart = call.specificNumber
                         .takeIf { it.isNotBlank() }
                         ?.let { if (formatPhoneNumbers) it.formatPhoneNumber() else it }
+                        ?.toPersianDigitsIfNeeded()
                         ?.let { ", $it" }
                         .orEmpty()
 
-                    nameToShow = SpannableString("$name$typePart$numPart")
+                    nameToShow = SpannableString("$displayName$typePart$numPart")
                 } else if (call.specificType.isNotBlank()) {
-                    nameToShow = SpannableString("$name - ${call.specificType}")
+                    nameToShow = SpannableString("$displayName - ${call.specificType}")
                 }
 
                 if (call.groupedCalls != null) {
@@ -507,6 +511,11 @@ class RecentCallsAdapter(
                 }
 
                 itemRecentsName.apply {
+                    textDirection = if (isPhoneNumberLabel) {
+                        View.TEXT_DIRECTION_LTR
+                    } else {
+                        View.TEXT_DIRECTION_FIRST_STRONG_LTR
+                    }
                     text = nameToShow
                     setTextColor(textColor)
                     setTextSize(TypedValue.COMPLEX_UNIT_PX, currentFontSize)
