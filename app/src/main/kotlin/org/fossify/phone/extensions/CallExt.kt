@@ -46,7 +46,12 @@ fun SimpleActivity.startCallWithConfirmationCheck(
     forceSimSelector: Boolean = false
 ) {
     if (config.showCallConfirmation) {
-        CallConfirmationDialog(this, name) {
+        val displayName = if (name == recipient) {
+            name.toPersianDigitsIfNeeded(resources.configuration.locales[0])
+        } else {
+            name
+        }
+        CallConfirmationDialog(this, displayName) {
             startCallIntent(recipient, forceSimSelector)
         }
     } else {
@@ -86,7 +91,12 @@ fun BaseSimpleActivity.callContactWithSimWithConfirmationCheck(
     useMainSIM: Boolean
 ) {
     if (config.showCallConfirmation) {
-        CallConfirmationDialog(this, name) {
+        val displayName = if (name == recipient) {
+            name.toPersianDigitsIfNeeded(resources.configuration.locales[0])
+        } else {
+            name
+        }
+        CallConfirmationDialog(this, displayName) {
             callContactWithSim(recipient, useMainSIM)
         }
     } else {
