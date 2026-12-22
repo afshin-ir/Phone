@@ -223,14 +223,16 @@ class RecentCallsAdapter(
         val phoneNumber = getSelectedPhoneNumber() ?: return
         val name = getSelectedName() ?: return
 
-        activity.callContactWithSimWithConfirmationCheck(phoneNumber, name, useSimOne)
+        val displayName = if (name == phoneNumber) name.toPersianDigitsIfNeeded() else name
+        activity.callContactWithSimWithConfirmationCheck(phoneNumber, displayName, useSimOne)
     }
 
     private fun callContact() {
         val phoneNumber = getSelectedPhoneNumber() ?: return
         val name = getSelectedName() ?: return
 
-        (activity as SimpleActivity).startCallWithConfirmationCheck(phoneNumber, name)
+        val displayName = if (name == phoneNumber) name.toPersianDigitsIfNeeded() else name
+        (activity as SimpleActivity).startCallWithConfirmationCheck(phoneNumber, displayName)
     }
 
     private fun removeDefaultSIM() {
