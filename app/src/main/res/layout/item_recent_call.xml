@@ -146,6 +146,22 @@
         app:layout_constraintTop_toTopOf="@id/item_recents_date_time"
         tools:text="Australia" />
 
+    <TextView
+        android:id="@+id/item_recents_delete"
+        android:layout_width="48dp"
+        android:layout_height="0dp"
+        android:gravity="center"
+        android:text="×"
+        android:textSize="28sp"
+        android:visibility="gone"
+        android:clickable="true"
+        android:focusable="true"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:visibility="visible" />
+
     <ImageView
         android:id="@+id/overflow_menu_icon"
         style="@style/OverflowMenuIconStyle"
