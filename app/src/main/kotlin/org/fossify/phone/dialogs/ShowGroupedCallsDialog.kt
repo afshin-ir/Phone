@@ -15,12 +15,19 @@ class ShowGroupedCallsDialog(val activity: BaseSimpleActivity, recentCalls: List
     private val binding by activity.viewBinding(DialogShowGroupedCallsBinding::inflate)
 
     init {
+        var remainingCallCount = recentCalls.size
         activity.runOnUiThread {
             RecentCallsAdapter(
                 activity = activity as SimpleActivity,
                 recyclerView = binding.selectGroupedCallsList,
                 refreshItemsListener = null,
                 showOverflowMenu = false,
+                itemDelete = { deletedCalls ->
+                    remainingCallCount -= deletedCalls.size
+                    if (remainingCallCount <= 0) {
+                        dialog?.dismiss()
+                    }
+                },
                 itemClick = {}
             ).apply {
                 binding.selectGroupedCallsList.adapter = this
