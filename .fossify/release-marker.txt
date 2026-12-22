@@ -1,2 +1,2 @@
-# Auto-generated release trigger. Build 1.14.0 with grouped-call deletion and Persian call confirmation.
-1.14.0
+# Auto-generated release trigger. Build 1.15.0 with Persian call confirmation, call history refresh, and neutral unknown-caller avatars.
+1.15.0
