@@ -7,6 +7,8 @@
     <string name="could_not_access_the_call_history">دسترسی به سابقهٔ تماس‌ها ممکن نیست.</string>
     <string name="request_access">دادن دسترسی</string>
     <string name="remove_confirmation">آیا می‌خواهید موارد انتخاب‌شده را از سابقهٔ تماس‌ها حذف کنید؟</string>
+    <string name="remove_single_call_confirmation">آیا می‌خواهید این تماس را از سابقهٔ تماس‌ها حذف کنید؟</string>
+    <string name="remove_call">حذف این تماس</string>
     <string name="clear_history_confirmation">آیا می‌خواهید همهٔ سابقهٔ تماس‌ها را پاک کنید؟</string>
     <string name="show_grouped_calls">نمایش تماس‌های پی‌درپی به‌صورت گروهی</string>
     <string name="clear_call_history">پاک کردن سابقهٔ تماس‌ها</string>
