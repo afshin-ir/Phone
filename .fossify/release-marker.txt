@@ -1,2 +1,2 @@
-# Auto-generated release trigger. Build 1.13.0 with Persian phone-number display.
+# Auto-generated release trigger. Build 1.13.0 with Persian phone-number display. Manual trigger.
 1.13.0
