@@ -6,6 +6,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.14.0] - 2026-12-22
+
+### Added
+- Allow deleting an individual call record from grouped call details without removing other calls from the same number and day.
+
+### Fixed
+- Display phone numbers with Persian digits in the call-confirmation dialog when the app language is Persian, without changing the number used for dialing.
+- Correct the Persian call-confirmation wording to «تأیید تماس با %s».
+
 ## [1.13.0] - 2026-12-22
 
 ### Improved
