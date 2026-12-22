@@ -291,6 +291,22 @@ class RecentCallsAdapter(
         finishActMode()
     }
 
+    private fun askConfirmRemoveSingleCall(call: RecentCall) {
+        ConfirmationDialog(activity, activity.getString(R.string.remove_single_call_confirmation)) {
+            activity.handlePermission(PERMISSION_WRITE_CALL_LOG) {
+                RecentsHelper(activity).removeRecentCalls(listOf(call.id)) {
+                    activity.runOnUiThread {
+                        val updatedCalls = currentList
+                            .filterIsInstance<RecentCall>()
+                            .filterNot { it.id == call.id }
+                        submitList(updatedCalls)
+                        itemDelete(listOf(call))
+                    }
+                }
+            }
+        }
+    }
+
     private fun askConfirmRemove() {
         ConfirmationDialog(activity, activity.getString(R.string.remove_confirmation)) {
             activity.handlePermission(PERMISSION_WRITE_CALL_LOG) {
@@ -652,6 +668,16 @@ class RecentCallsAdapter(
                 }
 
                 itemRecentsType.setImageDrawable(drawable)
+
+                itemRecentsDelete.apply {
+                    beVisibleIf(!showOverflowMenu && refreshItemsListener == null)
+                    text = "×"
+                    setTextColor(missedCallColor)
+                    setOnClickListener {
+                        askConfirmRemoveSingleCall(call)
+                    }
+                    contentDescription = activity.getString(R.string.remove_call)
+                }
 
                 overflowMenuIcon.beVisibleIf(showOverflowMenu)
                 overflowMenuIcon.drawable.apply {
