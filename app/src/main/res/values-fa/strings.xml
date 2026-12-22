@@ -7,6 +7,8 @@
     <string name="could_not_access_the_call_history">دسترسی به سابقهٔ تماس‌ها ممکن نیست.</string>
     <string name="request_access">دادن دسترسی</string>
     <string name="remove_confirmation">آیا می‌خواهید موارد انتخاب‌شده را از سابقهٔ تماس‌ها حذف کنید؟</string>
+    <string name="remove_single_call_confirmation">آیا می‌خواهید این تماس را از سابقهٔ تماس‌ها حذف کنید؟</string>
+    <string name="remove_call">حذف این تماس</string>
     <string name="clear_history_confirmation">آیا می‌خواهید همهٔ سابقهٔ تماس‌ها را پاک کنید؟</string>
     <string name="show_grouped_calls">نمایش تماس‌های پی‌درپی به‌صورت گروهی</string>
     <string name="clear_call_history">پاک کردن سابقهٔ تماس‌ها</string>
@@ -15,6 +17,7 @@
     <string name="asterisk">ستاره</string>
     <string name="hashtag">علامت مربع</string>
     <string name="call_number">تماس با شماره</string>
+    <string name="confirm_calling_person">تأیید تماس با %s</string>
     <string name="dialpad_beeps">پخش صدای دکمه‌ها هنگام لمس صفحه‌کلید شماره‌گیر</string>
     <string name="dialpad_vibrations">لرزش هنگام لمس دکمه‌های صفحه‌کلید شماره‌گیر</string>
     <string name="dialer">تلفن</string>
