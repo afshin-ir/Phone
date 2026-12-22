@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.13.0] - 2026-12-22
+
+### Improved
+- Display phone numbers with Persian digits and an explicit left-to-right direction on the in-call screen and in call history when the app language is Persian. The underlying numbers remain unchanged for dialing, matching, copying, blocking, and storage.
+
 ## [1.12.9] - 2026-11-29
 
 ### Fixed
@@ -334,7 +339,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#645]: https://github.com/FossifyOrg/Phone/issues/645
 [#696]: https://github.com/FossifyOrg/Phone/issues/696
 
-[Unreleased]: https://github.com/afshin-ir/Phone/compare/1.12.7...HEAD
+[Unreleased]: https://github.com/afshin-ir/Phone/compare/1.13.0...HEAD
+[1.13.0]: https://github.com/afshin-ir/Phone/compare/1.12.9...1.13.0
 [1.12.7]: https://github.com/afshin-ir/Phone/compare/1.12.6...1.12.7
 [1.12.6]: https://github.com/afshin-ir/Phone/compare/1.12.5...1.12.6
 [1.12.2]: https://github.com/afshin-ir/Phone/compare/1.12.1...1.12.2
