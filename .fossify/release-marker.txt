@@ -1,2 +1,2 @@
-# Auto-generated release trigger. Build 1.12.9 with missed call badge notification support.
-1.12.9
+# Auto-generated release trigger. Build 1.13.0 with Persian phone-number display.
+1.13.0
